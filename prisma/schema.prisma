@@ -1,0 +1,59 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id          String @id @default(ulid())
+  name        String
+  birthDate   String
+  occupation  String
+  address     Address?
+  email       String @unique
+}
+
+model Recruiter {
+  id              String @id @default(ulid())
+  name            String
+  birthDate       String
+  occupation      String
+  address         CompanyAddress?
+  email           String @unique
+  companyName     String
+  companySize     Float
+  companyIndustry String
+}
+
+model CompanyAddress {
+  id          String @id @default(ulid())
+  street      String
+  number      String
+  city        String
+  district    String
+  zipCode     String
+  state       String
+  country     String
+
+  recruiterId    String @unique
+  recruiter      Recruiter @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+}
+
+model Address {
+  id          String @id @default(ulid())
+  street      String
+  number      String
+  city        String
+  district    String
+  zipCode     String
+  state       String
+  country     String
+
+  userId    String @unique
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

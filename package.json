@@ -1,0 +1,37 @@
+{
+  "name": "galera-do-ti-members-lambda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fastify API with Hexagonal Architecture",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "prisma generate && node esbuild.config.mjs",
+    "package": "npm run build",
+    "start": "node dist/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "lint": "eslint .",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@fastify/aws-lambda": "^6.4.0",
+    "@prisma/adapter-pg": "6",
+    "@prisma/client": "6",
+    "fastify": "^5.8.5",
+    "pg": "^8.14.1",
+    "ulid": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.161",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.11",
+    "esbuild": "^0.28.0",
+    "eslint": "^9.0.0",
+    "prisma": "6",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}
